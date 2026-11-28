@@ -21,11 +21,12 @@
     # Terrible, Mediocre, Good, Great
 
 # DATA REPRESENTATION:
-# The current concept is that each match is represented as a Planet in space.
-# The goal is that the user can click on a Planet, and it will create a 3d view.
-# Each planet has details that will represent data. These details reflect the space theme:
-    # Number of Moons -> No. of Premades
-    # Size of Planet -> My Performance
-    # Colour of Planet -> Toxicity Level
-    # Rings -> Win vs Loss
-    # Surface Texture -> Toxicity on Which Team
+# The current concept is that each match is represented as a "Room" in a New York inspired city.
+# The goal is that the user is able to view and distinguish different details about each Room visually between districts.
+# There are 5 'districts' users can access. There is a Day and Night mode. You are able to zoom into a Room. 
+    # Data is represented through different visual aspects of the Rooms, times the "Rooms" are occupied, and what district the room is in:
+    # Number of Guests -> No. of Premades
+    # District -> My Performance
+    # Level of Room Chaos -> Toxicity Level
+    # Day or Night -> Win vs Loss
+    # Football Team Support -> Toxicity on Which Team
