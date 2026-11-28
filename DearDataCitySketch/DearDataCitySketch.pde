@@ -1,12 +1,13 @@
 boolean isDay = true ;
-
+color nightTime = color(0);
+color dayTime = color(129, 222, 255);
 
 
 
 void setup()
 {
   size(1500, 1000);
-  background(255, 255, 255);
+  background(dayTime);
 }
 
 void draw()
@@ -22,14 +23,12 @@ void keyPressed() {
   }
 
   if (isDay == true) {
-    background(129, 222, 255, 0);
+    lerpColor(nightTime, dayTime, 0.5);
   } else {
-    background(0, 0, 0, 0);
+    lerpColor(dayTime, nightTime, 0.5);
+    
+    // for tomorrow, figure out how to transition the colour when going from Night to day
+    
   }
 }
 
-
-if (isDay == true) {
-  for (int i=0; i<10; i++) {
-    background(129, 222, 255, 0+i
-  }
