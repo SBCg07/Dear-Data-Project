@@ -1,7 +1,9 @@
 boolean isDay = true ;
 color nightTime = color(0);
 color dayTime = color(129, 222, 255);
-
+color currentColour;
+float amt = 0.0;
+float speed = 0.01;
 
 
 void setup()
@@ -12,6 +14,13 @@ void setup()
 
 void draw()
 {
+  if (amt < 1.0) {
+    amt += speed;
+    currentColour = lerpColor(dayTime, nightTime, amt);
+  }
+
+  background(currentColour);
+
   District forgeRoad = new District();
   forgeRoad.roadCreation();
 }
@@ -20,15 +29,45 @@ void draw()
 void keyPressed() {
   if (key == 'Q' || key == 'q') {
     isDay = !isDay;
-  }
-
-  if (isDay == true) {
-    lerpColor(nightTime, dayTime, 0.5);
-  } else {
-    lerpColor(dayTime, nightTime, 0.5);
+    println(isDay);
     
-    // for tomorrow, figure out how to transition the colour when going from Night to day
+    if (currentColour == nightTime) {
+      currentColour = lerpColor(nightTime, dayTime, amt);
+      amt = 0.0;
+    } 
     
+    if (currentColour == dayTime) {
+      currentColour = lerpColor(dayTime, nightTime, amt);
+      amt = 0.0;
+    }
   }
 }
 
+
+
+//    isDay = !isDay;
+//    do {
+//      amt = 0;
+//      amt += 0.001;
+//    } while (amt < 1.0||isDay == false);
+//  } else {
+//    do {
+//      currentColour = lerpColor(nightTime, dayTime, amt);
+
+//      amt = 0;
+//      amt += 0.001;
+//    } while (amt < 1.0 || isDay == true);
+//  }
+//}
+
+
+//if (isDay == true) {
+//  do {
+//    amt = 0.0;
+//    amt += 0.01;
+//  } while (amt < 1.0);
+//} else {
+//  do {
+//    amt = 1.0;
+//    amt -= 0.01;
+//  } while (amt > 0.0);
