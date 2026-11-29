@@ -1,7 +1,7 @@
 boolean isDay = true ;
 color nightTime = color(0);
 color dayTime = color(129, 222, 255);
-color currentColour;
+color startColour, endColour, currentColour;
 float amt = 0.0;
 float speed = 0.01;
 
@@ -16,10 +16,17 @@ void draw()
 {
   if (amt < 1.0) {
     amt += speed;
-    currentColour = lerpColor(dayTime, nightTime, amt);
+    currentColour = lerpColor(startColour, endColour, amt);
   }
+  
+  stroke(15);
+  fill(startColour);
+  rect(50,50,50,50);
+  
+  fill(endColour);
+  rect(300,50,50,50);
 
-  background(currentColour);
+  println(currentColour);
 
   District forgeRoad = new District();
   forgeRoad.roadCreation();
@@ -30,14 +37,17 @@ void keyPressed() {
   if (key == 'Q' || key == 'q') {
     isDay = !isDay;
     println(isDay);
-    
+
     if (currentColour == nightTime) {
-      currentColour = lerpColor(nightTime, dayTime, amt);
+      startColour = nightTime;
+      endColour = dayTime;
       amt = 0.0;
-    } 
-    
+    }
+
     if (currentColour == dayTime) {
-      currentColour = lerpColor(dayTime, nightTime, amt);
+      startColour = dayTime;
+      endColour = nightTime;
+      currentColour = lerpColor(nightTime, dayTime, amt);
       amt = 0.0;
     }
   }
