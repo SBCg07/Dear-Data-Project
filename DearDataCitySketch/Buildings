@@ -1,0 +1,33 @@
+class Buildings {
+  int cols, rows, quantity, minBuildWidth, minBuildHeight, incrementWidth, incrementHeight, totalHeight, totalWidth;
+  color wall;
+  
+  void Building(int cols, int rows, color wall, int quantity){
+    minBuildWidth = 150 ;
+    minBuildHeight = 300; 
+    this.cols = cols; 
+    this.rows = rows; 
+    this.wall = wall;
+    cols = incrementWidth;
+    rows = incrementHeight;
+    totalHeight = incrementHeight * minBuildHeight;
+    totalWidth = incrementWidth * minBuildWidth; 
+  }
+  
+void draw() {
+  
+   for (int i = 0; i < quantity; i++) {
+     // Makes the building for as many times as specified.
+     // Ensures that there is sufficient space between. 
+   }
+   fill(wall);
+   rect(0, (1500-totalHeight), minBuildWidth*incrementWidth, minBuildHeight*incrementHeight);
+   rect(0, (1500-totalHeight), (minBuildWidth*incrementWidth)*1.1, (minBuildHeight*incrementHeight)*0.1);
+   
+   
+}
+  
+
+  
+  
+}
