@@ -20,12 +20,17 @@ void draw()
     amt += speed;
     currentColour = lerpColor(startColour, endColour, amt);
   }
-
+ 
 
   background(currentColour);
 
+  District forgeTerribleDistrict = new District();
+  forgeTerribleDistrict.createDistrictTerrible();
+
   District forgeRoad = new District();
   forgeRoad.roadCreation();
+  
+    rect(50, 50, 50, 75);
 }
 
 
