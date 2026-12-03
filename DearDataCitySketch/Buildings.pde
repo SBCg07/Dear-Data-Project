@@ -1,33 +1,40 @@
 class Building {
   int cols, rows, quantity, minBuildWidth, minBuildHeight, totalHeight, totalWidth;
-  int heightVariance1, heightVariance2, heightVariance3;
+  int winW, winH, gapX, gapY, marginX, floorGap;
   float roofHang;
-  color wall, wall1, wall2, wall3, shade;
+  color wall, shade;
   color[] walls;
   int[] heightVariance;
 
 
   Building(int cols, int rows, color wall, int quantity) {
-    minBuildWidth = 90 ;
-    minBuildHeight = 200 ;
+    minBuildWidth = 150 ;
+    minBuildHeight = 100 ;
+
+    winW = 50;
+    winH = 50;
+    gapX = 50;
+    gapY = 70;
+    floorGap = 50;
+    marginX = gapX;
+
     this.cols = max(cols, 1);
     this.rows = max(rows, 2);
-    totalHeight = rows * minBuildHeight;
-    totalWidth = cols * minBuildWidth;
+    totalHeight = floorGap + (this.rows*winH) + ((this.rows-1)*gapY) + 50;
+    totalWidth = marginX + (this.cols*winW) + ((this.cols-1)*gapX) + marginX;
 
     walls = new color[quantity];
     heightVariance = new int[quantity];
     this.quantity = quantity;
 
-    
     for (int w = 0; w < quantity; w++) {
-      if (w == 0){
+      if (w == 0) {
         walls[0] = wall;
-      } else{
-      walls[w] = lerpColor(walls[w-1], color(random(175, 247), random(76, 107), random(42, 60)), (0.6));
+      } else {
+        walls[w] = lerpColor(walls[w-1], color(random(175, 247), random(76, 107), random(42, 60)), (0.6));
       }
     }
-    
+
     shade = color(0, 0, 0);
 
     for (int v = 0; v < quantity; v++) {
@@ -50,9 +57,15 @@ class Building {
       fill(lerpColor(walls[i], shade, 0.2));
       rect(roofHang+(i*totalWidth), (875-totalHeight-heightVariance[i]), (totalWidth)*1.05, (totalHeight+heightVariance[i])*0.05);
       fill(lerpColor(walls[i], shade, 0.5));
-      rect((3*(totalWidth)/4-50)+(i*totalWidth), 810, 50, 65);
-    }
+      rect((3*(totalWidth)/4-50)+(i*totalWidth), 815, 50, 60);
 
+      for (int c = 0; c < cols; c++) {
+        for (int r = 0; r < rows; r++) {
+          fill(255, 217, 0);
+          rect((i*totalWidth + marginX + c*(winW+gapX)), (875 - floorGap - winH - r*(winH+gapY)-(3*heightVariance[i]/4)), winW, winH);
+        }
+      }
+    }
   }
 
   //for (int j = 0; j < cols; j++){
