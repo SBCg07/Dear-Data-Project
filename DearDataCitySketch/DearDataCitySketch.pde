@@ -29,22 +29,8 @@ void setup()
 {
 
   size(1500, 1000);
-
-  terribleDis = new Building(3, 3, color(178, 90, 47), 3);
-  poorDis = new Building(2, 3, color(227, 171, 57), 4);
-  mediocreDis = new Building(4, 4, color(107, 149, 30), 2);
-  goodDis = new Building(2, 5, color(73, 234, 139), 5);
-  greatDis = new Building(5, 5, color(100, 242, 239), 2);
-
-  districtSelect.add(terribleDis);
-  districtSelect.add(poorDis);
-  districtSelect.add(mediocreDis);
-  districtSelect.add(goodDis);
-  districtSelect.add(greatDis);
-
-  background(dayTime);
-  startColour = endColour = currentColour = dayTime;
-
+  
+  
   loadData = loadStrings("gameData.csv");
 
   for (int r = 0; r < loadData.length; r++) {
@@ -68,6 +54,22 @@ void setup()
 
   println(terribleRooms.size(), poorRooms.size(), mediocreRooms.size(),
     goodRooms.size(), greatRooms.size());
+
+  terribleDis = new Building(3, 3, color(178, 90, 47), 3, terribleRooms);
+  poorDis = new Building(2, 3, color(227, 171, 57), 4, poorRooms);
+  mediocreDis = new Building(4, 4, color(107, 149, 30), 2, mediocreRooms);
+  goodDis = new Building(2, 5, color(73, 234, 139), 5, goodRooms);
+  greatDis = new Building(5, 5, color(100, 242, 239), 2, greatRooms);
+
+  districtSelect.add(terribleDis);
+  districtSelect.add(poorDis);
+  districtSelect.add(mediocreDis);
+  districtSelect.add(goodDis);
+  districtSelect.add(greatDis);
+
+  background(dayTime);
+  startColour = endColour = currentColour = dayTime;
+
 }
 
 
