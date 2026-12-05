@@ -5,9 +5,10 @@ class Building {
   color wall, shade;
   color[] walls;
   int[] heightVariance;
+  GameData[] slots;
 
 
-  Building(int cols, int rows, color wall, int quantity) {
+  Building(int cols, int rows, color wall, int quantity, ArrayList<GameData> tabledData) {
     minBuildWidth = 150 ;
     minBuildHeight = 100 ;
 
@@ -20,6 +21,19 @@ class Building {
 
     this.cols = max(cols, 1);
     this.rows = max(rows, 2);
+
+    slots = new GameData[this.cols * this.rows * quantity];
+
+    for (GameData g : tabledData) {
+      int slotNumber;
+      do {
+        slotNumber = int(random(slots.length));
+      } while (slots[slotNumber] != null);
+
+      slots[slotNumber] = g;
+
+    }
+
     totalHeight = floorGap + (this.rows*winH) + ((this.rows-1)*gapY) + 50;
     totalWidth = marginX + (this.cols*winW) + ((this.cols-1)*gapX) + marginX;
 
@@ -55,6 +69,7 @@ class Building {
 
   void draw() {
     for (int i = 0; i < quantity; i++) {
+
       noStroke();
       fill(walls[i]);
       rect(0+(i*totalWidth), (875-totalHeight-heightVariance[i]), totalWidth, totalHeight+heightVariance[i]);
@@ -65,19 +80,22 @@ class Building {
 
       for (int c = 0; c < cols; c++) {
         for (int r = 0; r < rows; r++) {
-          fill(255, 217, 0);
+          int slotNumber = i * cols * rows + r * cols + c;
+          if (slots[slotNumber] == null) {
+            fill(124, 124, 124);
+          } else if ((slots[slotNumber].gameWon == true && isDay == true) || (slots[slotNumber].gameWon == false && isDay == false)) {
+            fill(255, 217, 0);
+          } else {
+            fill(shade);
+          }
+          
           rect((i*totalWidth + marginX + c*(winW+gapX)), (875 - floorGap - winH - r*(winH+gapY)-(3*heightVariance[i]/4)), winW, winH);
+          fill(lerpColor(walls[i], shade, 0.5));
+          rect((i*totalWidth + marginX + c*(winW+gapX))-1, (875 - floorGap - winH - r*(winH+gapY)-(3*heightVariance[i]/4)+50), winW*1.05, winH*0.1);
         }
       }
     }
   }
-
-  //for (int j = 0; j < cols; j++){
-  //  fill(255, 217, 0);
-  //  rect(0+(j*totalWidth)/4, , 50, 75):
-  //}
-
-  // Would need to then create a loop that maps windows onto the buildings based on the rows and distances them accordingly.
 
   //}
 }
