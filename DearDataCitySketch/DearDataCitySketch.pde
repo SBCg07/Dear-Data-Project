@@ -2,21 +2,75 @@ boolean isDay = true ;
 color nightTime = color(0);
 color dayTime = color(129, 222, 255);
 color startColour, endColour, currentColour;
+color[] districtColours;
 float amt = 0.0;
 float speed = 0.01;
+String[] loadData;
+int i;
+int currentDistrict = 0;
+ArrayList<GameData> gameObjects = new ArrayList <GameData>();
+ArrayList<GameData> terribleRooms = new ArrayList<GameData>();
+ArrayList<GameData> poorRooms = new ArrayList<GameData>();
+ArrayList<GameData> mediocreRooms = new ArrayList<GameData>();
+ArrayList<GameData> goodRooms = new ArrayList<GameData>();
+ArrayList<GameData> greatRooms = new ArrayList<GameData>();
+ArrayList<Building> districtSelect = new ArrayList<Building>();
+
+
 
 District forgeRoad = new District();
-Building terribleDis1 = new Building(3, 2, color(178, 90, 47), 3);
-
+Building terribleDis;
+Building poorDis;
+Building mediocreDis;
+Building goodDis;
+Building greatDis;
 
 void setup()
 {
+
   size(1500, 1000);
+
+  terribleDis = new Building(3, 3, color(178, 90, 47), 3);
+  poorDis = new Building(2, 3, color(227, 171, 57), 4);
+  mediocreDis = new Building(4, 4, color(107, 149, 30), 2);
+  goodDis = new Building(2, 5, color(73, 234, 139), 5);
+  greatDis = new Building(5, 5, color(100, 242, 239), 2);
+
+  districtSelect.add(terribleDis);
+  districtSelect.add(poorDis);
+  districtSelect.add(mediocreDis);
+  districtSelect.add(goodDis);
+  districtSelect.add(greatDis);
+
   background(dayTime);
   startColour = endColour = currentColour = dayTime;
-  
 
+  loadData = loadStrings("gameData.csv");
+
+  for (int r = 0; r < loadData.length; r++) {
+    String[] items = split(loadData[r], ",");
+    gameObjects.add(new GameData(items[0], items[1], items[2], items[3], items[4]));
+  }
+
+  for (GameData g : gameObjects) {
+    if (g.personalPerformance == 1) {
+      terribleRooms.add(g);
+    } else if (g.personalPerformance == 2) {
+      poorRooms.add(g);
+    } else if (g.personalPerformance == 3) {
+      mediocreRooms.add(g);
+    } else if (g.personalPerformance == 4) {
+      goodRooms.add(g);
+    } else if (g.personalPerformance == 5) {
+      greatRooms.add(g);
+    }
+  }
+
+  println(terribleRooms.size(), poorRooms.size(), mediocreRooms.size(),
+    goodRooms.size(), greatRooms.size());
 }
+
+
 
 void draw()
 {
@@ -28,12 +82,8 @@ void draw()
 
   background(currentColour);
 
-  terribleDis1.draw();
-
+  districtSelect.get(currentDistrict).draw();
   forgeRoad.roadCreation();
-
-  rect(50, 50, 50, 75);
-  
 }
 
 
@@ -46,14 +96,32 @@ void keyPressed() {
       startColour = nightTime;
       endColour = dayTime;
       amt = 0.0;
-
     }
 
     if (!isDay) {
       startColour = dayTime;
       endColour = nightTime;
       amt = 0.0;
-
     }
+  }
+
+  if (key == '1') {
+    currentDistrict = 0;
+  }
+
+  if (key == '2') {
+    currentDistrict = 1;
+  }
+
+  if (key == '3') {
+    currentDistrict = 2;
+  }
+
+  if (key == '4') {
+    currentDistrict = 3;
+  }
+
+  if (key == '5') {
+    currentDistrict = 4;
   }
 }
