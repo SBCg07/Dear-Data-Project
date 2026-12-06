@@ -1,10 +1,11 @@
 class Building {
   int cols, rows, quantity, minBuildWidth, minBuildHeight, totalHeight, totalWidth;
-  int winW, winH, gapX, gapY, marginX, floorGap;
+  int winW, winH, gapX, gapY, marginX, floorGap, wPosX, wPosY;
   float roofHang;
   color wall, shade;
   color[] walls;
   int[] heightVariance;
+  boolean isLit;
   GameData[] slots;
 
 
@@ -22,6 +23,8 @@ class Building {
     this.cols = max(cols, 1);
     this.rows = max(rows, 2);
 
+
+
     slots = new GameData[this.cols * this.rows * quantity];
 
     for (GameData g : tabledData) {
@@ -31,7 +34,6 @@ class Building {
       } while (slots[slotNumber] != null);
 
       slots[slotNumber] = g;
-
     }
 
     totalHeight = floorGap + (this.rows*winH) + ((this.rows-1)*gapY) + 50;
@@ -69,7 +71,6 @@ class Building {
 
   void draw() {
     for (int i = 0; i < quantity; i++) {
-
       noStroke();
       fill(walls[i]);
       rect(0+(i*totalWidth), (875-totalHeight-heightVariance[i]), totalWidth, totalHeight+heightVariance[i]);
@@ -78,24 +79,74 @@ class Building {
       fill(lerpColor(walls[i], shade, 0.5));
       rect((3*(totalWidth)/4-50)+(i*totalWidth), 815, 50, 60);
 
+
+      // creating my windows and team support
       for (int c = 0; c < cols; c++) {
         for (int r = 0; r < rows; r++) {
           int slotNumber = i * cols * rows + r * cols + c;
+
+          wPosX = i*totalWidth + marginX + c*(winW+gapX);
+          wPosY = 875 - floorGap - winH - r*(winH+gapY)-(3*heightVariance[i]/4);
+
+
+
+
+
           if (slots[slotNumber] == null) {
+            isLit = false;
             fill(124, 124, 124);
           } else if ((slots[slotNumber].gameWon == true && isDay == true) || (slots[slotNumber].gameWon == false && isDay == false)) {
+            isLit = true;
             fill(255, 217, 0);
           } else {
-            fill(shade);
+            isLit = false;
+            fill(lerpColor(walls[i], shade, 0.3));
           }
-          
-          rect((i*totalWidth + marginX + c*(winW+gapX)), (875 - floorGap - winH - r*(winH+gapY)-(3*heightVariance[i]/4)), winW, winH);
+
+
+          //
+
+          rect(wPosX, wPosY, winW, winH);
           fill(lerpColor(walls[i], shade, 0.5));
-          rect((i*totalWidth + marginX + c*(winW+gapX))-1, (875 - floorGap - winH - r*(winH+gapY)-(3*heightVariance[i]/4)+50), winW*1.05, winH*0.1);
+          rect(wPosX-1, wPosY+50, winW*1.05, winH*0.1);
+
+          if (slots[slotNumber] != null && isLit ) {
+            int flagW = 10;
+            int flagH = 20;
+            int flagX = wPosX + winW - 8;
+            int flagY = wPosY + winH;
+
+            if (slots[slotNumber].toxicityLocation == 0  ) {
+              fill(255, 255, 255);
+              rect(flagX, flagY, flagW, flagH);
+            } else if (slots[slotNumber].toxicityLocation == 1) {
+              fill(0, 0, 255);
+              rect(flagX, flagY, flagW, flagH);
+            } else if (slots[slotNumber].toxicityLocation == 2) {
+              fill(255, 0, 0);
+              rect(flagX, flagY, flagW, flagH);
+            } else if (slots[slotNumber].toxicityLocation == 3) {
+              fill(255, 0, 255);
+              rect(flagX, flagY, flagW, flagH);
+            }
+          }
+
+          if (mouseX > wPosX && mouseX < wPosX + winW && mouseY > wPosY && mouseY < wPosY + winH && isLit) {
+            noFill();
+            stroke(255, 0, 0);
+            strokeWeight(3);
+            rect(wPosX, wPosY, winW, winH);
+            noStroke();
+            fill(255, 0, 0);
+            textSize(50);
+            text(slots[slotNumber].premadeNumber, wPosX+14, wPosY+40);
+          }
         }
       }
     }
   }
+  
+void drawShouting(
 
   //}
 }
