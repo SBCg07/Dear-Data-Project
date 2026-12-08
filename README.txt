@@ -14,19 +14,18 @@
 # Toxicity Level - 4 levels to categorise the toxicity displayed
     # Low-None, Apparent, Consistent, High
 # Win / Loss - Whether I won or lost the match
-# Ranked vs Casual - Whether the match contributes to a tier system, or has no stakes
 # Number of Premades - How many people in the team I played with that I know 
 # Toxicity on Which Team - Whether neither, ally, enemy or both teams had toxicity present
 # My Performance - How well I believed I played
-    # Terrible, Mediocre, Good, Great
+    # Terrible, Poor, Mediocre, Good, Great
 
 # DATA REPRESENTATION:
 # The current concept is that each match is represented as a "Room" in a New York inspired city.
 # The goal is that the user is able to view and distinguish different details about each Room visually between districts.
-# There are 5 'districts' users can access. There is a Day and Night mode. You are able to zoom into a Room. 
+# There are 5 'districts' users can access. There is a Day and Night mode.
     # Data is represented through different visual aspects of the Rooms, times the "Rooms" are occupied, and what district the room is in:
-    # Number of Guests -> No. of Premades
+    # Number of Guests (shown as a number when you hover a window) -> No. of Premades
     # District -> My Performance
-    # Level of Room Chaos -> Toxicity Level
+    # Level of Room Chaos - None / Flickering Light / Shouting Lines / Fire -> Toxicity Level
     # Day or Night -> Win vs Loss
     # Football Team Support -> Toxicity on Which Team
