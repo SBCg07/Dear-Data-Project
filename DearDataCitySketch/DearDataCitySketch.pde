@@ -15,8 +15,7 @@ ArrayList<GameData> mediocreRooms = new ArrayList<GameData>();
 ArrayList<GameData> goodRooms = new ArrayList<GameData>();
 ArrayList<GameData> greatRooms = new ArrayList<GameData>();
 ArrayList<Building> districtSelect = new ArrayList<Building>();
-
-
+PImage flamePNG; 
 
 District forgeRoad = new District();
 Building terribleDis;
@@ -30,6 +29,7 @@ void setup()
 
   size(1500, 1000);
   
+  flamePNG = loadImage("fire.png");
   
   loadData = loadStrings("gameData.csv");
 
@@ -71,8 +71,6 @@ void setup()
   startColour = endColour = currentColour = dayTime;
 
 }
-
-
 
 void draw()
 {
