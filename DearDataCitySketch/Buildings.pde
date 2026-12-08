@@ -88,23 +88,26 @@ class Building {
           wPosX = i*totalWidth + marginX + c*(winW+gapX);
           wPosY = 875 - floorGap - winH - r*(winH+gapY)-(3*heightVariance[i]/4);
 
-
-
-
-
           if (slots[slotNumber] == null) {
             isLit = false;
             fill(124, 124, 124);
           } else if ((slots[slotNumber].gameWon == true && isDay == true) || (slots[slotNumber].gameWon == false && isDay == false)) {
             isLit = true;
-            fill(255, 217, 0);
+            color litColour  = color(255, 217, 0);
+            color darkColour = lerpColor(walls[i], shade, 0.3);
+
+
+            if (slots[slotNumber].toxicityScale >= 2) {
+              float n = noise(frameCount * 0.2, slotNumber);
+              float amount = constrain(map(n, 0.3, 0.7, 0, 1), 0, 1);
+              fill(lerpColor(darkColour, litColour, amount));
+            } else {
+              fill(litColour);
+            }
           } else {
             isLit = false;
             fill(lerpColor(walls[i], shade, 0.3));
           }
-
-
-          //
 
           rect(wPosX, wPosY, winW, winH);
           fill(lerpColor(walls[i], shade, 0.5));
@@ -115,6 +118,11 @@ class Building {
             int flagH = 20;
             int flagX = wPosX + winW - 8;
             int flagY = wPosY + winH;
+
+            if (slots[slotNumber] != null && isLit && slots[slotNumber].toxicityScale >= 4) {
+              drawFire(wPosX, wPosY, slotNumber);
+            }
+
 
             if (slots[slotNumber].toxicityLocation == 0  ) {
               fill(255, 255, 255);
@@ -131,6 +139,10 @@ class Building {
             }
           }
 
+          if (slots[slotNumber] != null && isLit && slots[slotNumber].toxicityScale >= 3) {
+            drawShouting(wPosX, wPosY);
+          }
+
           if (mouseX > wPosX && mouseX < wPosX + winW && mouseY > wPosY && mouseY < wPosY + winH && isLit) {
             noFill();
             stroke(255, 0, 0);
@@ -145,8 +157,24 @@ class Building {
       }
     }
   }
-  
-void drawShouting(
 
-  //}
+  void drawShouting(int x, int y) {
+    pushStyle();
+    stroke(255, 0, 0);
+    strokeWeight(3);
+
+    for (int k = 0; k < 3; k++) {
+      float lineY = y + 10 + k * 15;
+      float len = random(8, 20);
+
+      line(x - 6, lineY, x - 6 - len, lineY);
+      line(x + winW + 6, lineY, x + winW + 6 + len, lineY);
+    }
+
+    popStyle();
+  }
+
+  void drawFire(int x, int y, int windowNumber) {
+    image(flamePNG, x, y + winH - 60, winW, 60);
+  }
 }
